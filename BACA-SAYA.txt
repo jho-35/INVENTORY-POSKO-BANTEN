@@ -1,0 +1,55 @@
+INVENTORY POSKO BANTEN - PAKET HOSTING
+======================================
+
+ISI PAKET
+  index.html            Aplikasi (satu file)
+  data.json             Seluruh data: barang, transaksi, sampul, logo, password admin (hash)
+  manifest.webmanifest  Agar bisa dipasang sebagai aplikasi di HP
+  sw.js                 Agar tetap terbuka saat sinyal buruk (memakai data terakhir)
+  icons/                Ikon aplikasi
+  .htaccess, _headers   Pengaturan cache (Apache / Netlify), boleh dihapus jika tidak perlu
+
+CARA PASANG (HOSTING STATIS APA PUN)
+  1. Unggah SEMUA file dan folder di atas ke satu folder di hosting
+     (cPanel: public_html atau subfolder, Netlify/Vercel/GitHub Pages/Firebase Hosting: drag and drop).
+  2. Buka alamatnya di browser. Alamat harus HTTPS (hampir semua hosting menyediakannya).
+     Tanpa HTTPS, password admin tidak bisa dipakai.
+  3. Selesai. Tidak perlu database atau server khusus.
+
+PASSWORD ADMIN
+  Password yang sama dengan yang Anda buat di versi Claude sudah ikut di data.json.
+  Masuk: ketuk ikon gembok (atau tab "Admin"), lalu isi password.
+
+CARA ADMIN MENGUBAH DATA (PENTING)
+  Anggota hanya bisa melihat. Data bersama berada di file data.json di hosting, jadi alurnya:
+  1. Masuk admin, lalu tambah/ubah barang, catat transaksi, ubah sampul dan logo seperti biasa.
+     Perubahan tersimpan sebagai DRAF di perangkat admin.
+  2. Ketuk "Unduh data.json" di bilah admin (bagian atas halaman).
+  3. Unggah file data.json itu ke hosting dan ganti data.json yang lama.
+  4. Semua anggota langsung melihat data terbaru saat membuka atau menyegarkan halaman.
+  Selama langkah 3 belum dilakukan, perubahan hanya terlihat di perangkat admin.
+  Tombol "Buang draf" mengembalikan tampilan ke data di hosting.
+  Simpan salinan data.json secara berkala sebagai cadangan.
+
+PASANG DI HP ANDROID (SEPERTI APLIKASI)
+  Buka alamat di Chrome, ketuk menu titik tiga, pilih "Instal aplikasi" atau
+  "Tambahkan ke layar utama". Aplikasi terbuka layar penuh dan tetap menampilkan
+  data terakhir saat tidak ada sinyal. Perubahan versi aplikasi tampil setelah dibuka ulang.
+
+LUPA PASSWORD
+  Buka data.json di hosting, cari bagian  "auth":{...}  lalu ganti seluruhnya menjadi
+  "auth":null   Simpan. Masuk admin kembali dan buat password baru, kemudian unduh dan
+  unggah data.json yang baru.
+
+KEAMANAN (BACA)
+  - Password admin hanya kunci di dalam aplikasi. Perlindungan yang sebenarnya adalah
+    hanya Anda yang punya akses mengunggah file ke hosting.
+  - data.json dapat dibaca siapa pun yang punya alamat situsnya. Jangan simpan informasi
+    rahasia di dalamnya. Jika perlu, batasi akses situs lewat pengaturan hosting.
+  - Sesi admin berakhir otomatis setelah 30 menit tanpa aktivitas.
+
+CATATAN TEKNIS
+  - Unduh Excel membutuhkan koneksi internet (pustaka Excel dimuat dari cdnjs.cloudflare.com),
+    begitu juga font (Google Fonts). Tanpa internet, aplikasi tetap terbuka dengan font bawaan.
+  - Jika Anda mengubah isi index.html, naikkan angka versi pada sw.js (baris var V='ipb-v1')
+    agar HP anggota memuat versi baru.
